@@ -2,26 +2,30 @@
 
 For Ollama Systemd Service, Open WebUI container, and API Key Management
 
-Uses Ansible-Vault for lightweight and ease of use, but requires remembering a password
+Uses Ansible-Vault for lightweight and ease of use
+
+Everything is kept pretty simple so you can modify it to fit your needs
 
 __NOTE:__
 
     This repo contains the plaintext "keys.example" file
     It's only an example of how to organize your API keys
-    ALWAYS ENSURE THIS FILE IS ENCRYPTED
+        ALWAYS ENSURE THIS FILE IS ENCRYPTED.
+    If using ansible-vault, it will look like "keys.enc" when encrypted
 
 
-## Requirements:
+__Requirements:__
 
-    - Ollama systemd, Open WebUI container, ansible-vault
+Ollama systemd, Open WebUI container, ansible-vault
 
 ## Quickstart
 
 1. Add your API Keys to the "keys" file
-2. Use ansible-vault or a tool of your choice to encrypt the file
+2. Use ansible-vault or a tool of your choice to encrypt the file  
 (you'll have to modify api.sh if you use something other than ansible-vault)
 3. Place the "api.sh", "ollama.sh", and "keys.enc" file in a directory together
-4. Source the files of the directory in your ~/.bashrc file
+4. Set file permissions on "keys.enc" (`chmod 600 keys.enc`)
+5. Source the files of the directory in your ~/.bashrc file
 
 ```bash
 # .bashrc
@@ -32,7 +36,7 @@ for file in "$directory/*.sh"; do
     fi
 done
 ```
-5. Start using the API and Ollama commands (they come with autocomplete)
+6. Start using the API and Ollama commands (they come with autocomplete)
 
 ```
 API command examples:
@@ -109,12 +113,12 @@ __keys.enc__
     This is how the keys should always be
 
 
-## How to Use:
+## Adding more API Keys:
 
-When first starting, create a plaintext file and paste all your keys.
+When first starting, create a plaintext file and paste all your keys.  
 Then encrypt the keys.
 
-To add or update the API Keys, decrypt the keys file and modify it.
+To add or update the API Keys, decrypt the keys file and modify it.  
 Make sure to encrypt it again when you're finished
 
 The encrypted keys file will be the source of truth, and the api.sh will pull from it
@@ -122,12 +126,13 @@ The encrypted keys file will be the source of truth, and the api.sh will pull fr
 Note:
 
     I wasn't sure on the best implementation for reading from the encrypted keys file,  
-    so I used Claude to troubleshoot (as you can probably tell from all the comments)
-
+    so I used Claude to troubleshoot and review (as you can probably tell from all the comments)
 
 ## Security
 
-Always ensure the keys file is encrypted
+Ensure keys file is always encrypted
 
-Set file permissions (`chmod 600 keys.enc`)
+Set proper file permissions
 
+Add keys file to .gitignore  
+(the keys.enc in this repo doesn't contain any actual API Key data)
